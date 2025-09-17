@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image and Search Layout</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            display: flex;
+            justify-content: space-around;
+            width: 80%;
+            margin-bottom: 20px;
+            border: 1px solid black; /* 모든 박스를 감싸는 테두리를 추가합니다. */
+            padding: 10px; /* 테두리와 내부 박스 사이의 여백을 추가합니다. */
+        }
+        .box {
+            width: 300px;
+            height: 200px;
+            border: 1px solid black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .image-box {
+            width: 500px;
+            height: 400px;
+        }
+        .wordcloud-box {
+            width: 500px;
+            height: 400px;
+            overflow: hidden; /* 이미지가 박스를 넘어가는 것을 방지합니다. */
+        }
+        .wordcloud-box img {
+            width: 100%; /* 이미지를 박스에 꽉 차도록 설정합니다. */
+            height: auto; /* 가로 비율에 맞게 세로 비율을 자동으로 조정합니다. */
+        }
+        .search-bar {
+            width: 70%;
+            padding: 10px;
+            font-size: 16px;
+        }
+        .title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            border: 1px solid black;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">New Crawler</h1>
+    <div class="container">
+        <div class="box image-box">
+            <!-- 이미지를 표시할 <img> 태그 -->
+            <img alt="상위 20개 단어">
+        </div>
+        <div class="box wordcloud-box">
+            <!-- 워드클라우드 이미지를 표시할 <img> 태그 -->
+            <img src="{% static 'images/wordcloud_image.png' %}" alt="Wordcloud Image">
+        </div>
+    </div>
+    <input class="search-bar" type="text" placeholder="검색창">
+</body>
+</html>
